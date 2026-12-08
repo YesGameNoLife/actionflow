@@ -31,6 +31,7 @@ public final class SwingCompat {
         if (!stateResolved) {
             stateResolved = true;
             stateField = findField(state.getClass(), STATE_FIELDS, float.class);
+            ActionFlowClient.debug("Lectura del golpe de mobs: campo=" + stateField);
             if (stateField == null) {
                 System.err.println("[ActionFlow] No encontre el campo de golpe en "
                         + state.getClass().getName() + ": los mobs no se animaran.");
@@ -58,6 +59,8 @@ public final class SwingCompat {
             if (entityMethod == null && entityFloatField == null) {
                 entitySwingingField = findField(c, new String[]{"swinging"}, boolean.class);
             }
+            ActionFlowClient.debug("Lectura del golpe del jugador: metodo=" + entityMethod
+                    + ", campo float=" + entityFloatField + ", campo swinging=" + entitySwingingField);
             if (entityMethod == null && entityFloatField == null && entitySwingingField == null) {
                 System.err.println("[ActionFlow] No encontre como leer el golpe del jugador: "
                         + "no habra animaciones de combate.");

@@ -49,11 +49,21 @@ public class ActionFlowClient implements ClientModInitializer {
     private final Map<UUID, Integer> comboIndex = new HashMap<>();
     private final Map<UUID, String> currentMove = new HashMap<>();
 
+    private static int debugCount = 0;
+
+    // Mensajes de diagnostico en latest.log (solo los primeros 25, para no llenar el log).
+    static void debug(String msg) {
+        if (debugCount++ < 25) {
+            System.out.println("[ActionFlow] " + msg);
+        }
+    }
+
     @Override
     public void onInitializeClient() {
         registerCombatLayer();
         registerMoveLayer();
         ClientTickEvents.END_CLIENT_TICK.register(client -> onClientTick(client));
+        debug("Mod iniciado: capas de combate y movimiento registradas.");
     }
 
     // ---------------------------------------------------------------
@@ -142,8 +152,11 @@ public class ActionFlowClient implements ClientModInitializer {
         PlayerAnimationController controller = (PlayerAnimationController)
                 PlayerAnimationAccess.getPlayerAnimationLayer(player, COMBAT_LAYER);
         if (controller == null) {
+            debug("ERROR: no hay capa de combate para " + player.getName().getString()
+                    + " (PAL no creo el controlador).");
             return;
         }
+        debug("Golpe detectado -> animacion " + MOD_ID + ":" + chain[combo]);
         controller.triggerAnimation(Identifier.fromNamespaceAndPath(MOD_ID, chain[combo]));
     }
 
@@ -202,8 +215,10 @@ public class ActionFlowClient implements ClientModInitializer {
         PlayerAnimationController controller = (PlayerAnimationController)
                 PlayerAnimationAccess.getPlayerAnimationLayer(player, MOVE_LAYER);
         if (controller == null) {
+            debug("ERROR: no hay capa de movimiento (PAL no creo el controlador).");
             return;
         }
+        debug("Movimiento -> " + wanted);
 
         if (wanted.equals(MOVE_NONE)) {
             controller.stop();
