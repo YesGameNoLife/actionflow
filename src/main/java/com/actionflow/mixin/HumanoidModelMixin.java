@@ -35,7 +35,7 @@ public abstract class HumanoidModelMixin {
             return;
         }
 
-        float t = state.attackTime;
+        float t = com.actionflow.SwingCompat.stateSwing(state);
         if (t <= 0.0F) {
             return;
         }

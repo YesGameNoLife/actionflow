@@ -123,7 +123,7 @@ public class ActionFlowClient implements ClientModInitializer {
         UUID id = player.getUUID();
 
         // getAttackAnim devuelve 0 si no esta golpeando y un valor > 0 durante el golpe.
-        boolean swingingNow = player.getAttackAnim(1.0F) > 0.0F;
+        boolean swingingNow = SwingCompat.entitySwing(player, 1.0F) > 0.0F;
         boolean swingingBefore = wasSwinging.getOrDefault(id, false);
         wasSwinging.put(id, swingingNow);
 
