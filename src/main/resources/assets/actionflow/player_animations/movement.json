@@ -1,0 +1,41 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "sprint_lean": {
+      "animation_length": 1.0,
+      "loop": true,
+      "bones": {
+        "torso": {
+          "rotation": {
+            "0.0": [14, 0, 0],
+            "1.0": [14, 0, 0]
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [-10, 0, 0],
+            "1.0": [-10, 0, 0]
+          }
+        }
+      }
+    },
+    "fall_pose": {
+      "animation_length": 1.0,
+      "loop": true,
+      "bones": {
+        "right_arm": {
+          "rotation": {
+            "0.0": [-165, 0, -10],
+            "1.0": [-165, 0, -10]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [-165, 0, 10],
+            "1.0": [-165, 0, 10]
+          }
+        }
+      }
+    }
+  }
+}

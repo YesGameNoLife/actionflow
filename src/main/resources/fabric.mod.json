@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "actionflow",
+  "version": "${version}",
+  "name": "ActionFlow",
+  "description": "Animaciones de combate y movimiento para jugadores y mobs, inspiradas en los addons de accion de Bedrock. Incluye primera persona.",
+  "authors": ["David Calderon"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.actionflow.ActionFlowClient"]
+  },
+  "mixins": ["actionflow.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*",
+    "player_animation_library": "*"
+  }
+}
